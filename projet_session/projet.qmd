@@ -10,37 +10,154 @@ format:
     toc: true
     toc-depth: 3
     number-sections: true
+    fig-cap-location: top
     theme: cosmo
-    code-fold: true
-    code-tools: true
     embed-resources: true
+    include-in-header:
+      text: |
+        <style>
+        p {
+          text-align: justify;
+        }
+        </style>
+crossref:
+  fig-title: "Graphique"
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
 
 # Question de recherche et hypothèse
 
-### Question de recherche
-*Les pays utilisant un scrutin proportionnel élisent-ils une plus grande proportion de femmes au parlement que les pays utilisant un scrutin majoritaire ?*
+## Question de recherche
+Les pays utilisant un scrutin proportionnel élisent-ils une plus grande proportion de femmes au parlement que les pays utilisant un scrutin majoritaire ?
 
-### Revue de littérature et hypothèse
-*(Synthétise brièvement les travaux pertinents pour formuler ton hypothèse).*
+## Revue de littérature et hypothèse
+En science politique comparée, le rôle des institutions électorales dans la représentation descriptive des femmes est largement documenté. 
 
-*Hypothèse ($H_1$) : *Les systèmes électoraux proportionnels favorisent significativement la représentation parlementaire des femmes comparativement aux systèmes majoritaires uninominaux.* 
+Pippa Norris (2004) démontre que les règles électorales agissent comme un filtre institutionnel : les scrutins proportionnels de liste incitent davantage les partis politiques à présenter des candidatures équilibrées entre hommes et femmes que les scrutins majoritaires uninominaux. 
 
-### Outils numériques mobilisés
-*(Présente les outils utilisés pour la recherche documentaire et la gestion bibliographique — ex. Zotero, Google Scholar, Elicit — en expliquant comment et pourquoi tu les as utilisés).*
+**Hypothèse ($H_1$) :** *Les systèmes électoraux proportionnels favorisent significativement la représentation parlementaire des femmes comparativement aux systèmes majoritaires uninominaux.*
+
+## Outils numériques mobilisés
+Pour cette première étape, trois outils complémentaires ont été utilisés :
+
+- **Google Scholar et le catalogue de la Bibliothèque de l'Université Laval (Sofia) :** Utilisés pour repérer les travaux fondateurs à l'aide des requêtes (`"electoral systems" AND "women's representation"`). Google Scholar a permis d'identifier les études les plus citées, tandis que le portail institutionnel a donné accès aux textes intégraux.
+- **Zotero :** Utilisé pour capturer automatiquement les sources bibliographiques, classer les sources dans une collection dédiée au cours POL-6078, annoter les PDF et exporter les références pour la bibliographie finale.
+- **Consensus :** Utilisé pour dresser un portrait rapide de l'état des connaissances sur la place des modes de scrutin sur la représentativité des femmes en politique.
 
 ---
 
 # Collecte de données
 
 ## Présentation des sources et de l'outil de collecte
-*(Décris la base de données, l'archive de presse ou l'outil utilisé — ex. Eureka, Factiva, données ouvertes gouvernementales, sondages — et la méthode d'extraction).*
+Les données proviennent du **Quality of Government (QoG) Basic Dataset**, produit par l'Institut QoG de l'Université de Göteborg. Il s'agit d'une base de données ouverte de référence en politique comparée qui centralise et harmonise des indicateurs issus de sources officielles internationales (Union interparlementaire, ONU, Banque mondiale, IDEA).
+
+La collecte s'est déroulée en téléchargeant la coupe transversale (*Cross-Section*) au format Excel (`.xlsx`) ainsi que le *Codebook* officiel afin d'isoler trois variables : le nom du pays (`cname`), la proportion de femmes à la chambre basse (`ipu_l_sw`) et le type de système électoral (`gol_est`).
+
+# Analyse et visualisation des données
+
+- **Positron et langage R** ont été utilisés pour nettoyer, analyser et visualiser les données, notamment grâce aux packages tidyverse (manipulation des données), knitr(mise en forme du tableau) et ggplot2 (création du graphique à bandes).
 
 ```{r}
-#| label: importation-donnees
-#| warning: false
-#| message: false
+#| label: importation-nettoyage
 
-# Exemple : chargement des données depuis le sous-dossier data/
-# library(tidyverse)
-# donnees <- read_csv("data/mes_donnees.csv")
+library(tidyverse)
+library(readxl)
+library(knitr)
+
+qog <- read_excel("data/qog_bas_cs.xlsx")
+
+# Nettoyage des données et recodage
+df_clean <- qog %>%
+  select(cname, femmes_pct = ipu_l_sw, systeme = gol_est) %>%
+  drop_na(femmes_pct, systeme) %>%
+  mutate(
+    systeme_label = case_when(
+      systeme == 1 ~ "Majoritaire",
+      systeme == 2 ~ "Proportionnel",
+      systeme == 3 ~ "Mixte",
+      TRUE ~ "Autre"
+    )
+  ) %>%
+  filter(systeme_label %in% c("Majoritaire", "Proportionnel", "Mixte"))
+```
+
+```{r}
+#| label: tbl-stats
+#| tbl-cap: "Part des femmes au parlement selon le système électoral"
+
+tableau_stats <- df_clean %>%
+  group_by(systeme_label) %>%
+  summarise(
+    `Nombre de pays (N)` = n(),
+    `Moyenne (%)` = round(mean(femmes_pct), 1),
+    `Médiane (%)` = round(median(femmes_pct), 1),
+    `Écart-type` = round(sd(femmes_pct), 1)
+  ) %>%
+  rename(`Système électoral` = systeme_label)
+
+kable(tableau_stats)
+```
+
+```{r}
+#| label: fig-systeme
+#| fig-cap: " "
+#| fig-width: 7
+#| fig-height: 4.5
+
+# 1. Test statistique (t-test entre Proportionnel et Majoritaire)
+test_t <- t.test(
+  femmes_pct ~ systeme_label,
+  data = filter(df_clean, systeme_label %in% c("Majoritaire", "Proportionnel"))
+)
+
+# 2. Calcul des moyennes et intervalles de confiance à 95 % par système
+df_bandes <- df_clean %>%
+  group_by(systeme_label) %>%
+  summarise(
+    n = n(),
+    moyenne = mean(femmes_pct),
+    se = sd(femmes_pct) / sqrt(n),
+    ic_bas = moyenne - 1.96 * se,
+    ic_haut = moyenne + 1.96 * se
+  )
+
+# 3. Graphique à bandes
+ggplot(df_bandes, aes(x = reorder(systeme_label, moyenne), 
+                      y = moyenne, 
+                      fill = systeme_label)) +
+  geom_col(width = 0.55, alpha = 0.85, color = "gray20") +
+  geom_errorbar(aes(ymin = ic_bas, ymax = ic_haut), 
+                width = 0.14, linewidth = 0.6, color = "gray25") +
+  geom_text(aes(label = paste0(round(moyenne, 1), " %"), y = ic_haut + 2.2), 
+            fontface = "bold", size = 3.8, color = "gray15") +
+  scale_fill_manual(values = c(
+    "Majoritaire" = "#D95F02", 
+    "Mixte" = "#7570B3", 
+    "Proportionnel" = "#1B9E77"
+  )) +
+  labs(
+    title = "Part moyenne des femmes au parlement\nselon le système électoral",
+    x = "Type de système électoral",
+    y = "Femmes à la chambre basse (%)"
+  ) +
+  scale_y_continuous(limits = c(0, 42), breaks = seq(0, 40, by = 10)) +
+  theme_classic(base_size = 11) +
+  theme(
+    legend.position = "none",
+    plot.title = element_text(face = "bold", size = 11.5, hjust = 0.5),
+    axis.title = element_text(face = "bold"),
+    panel.grid.major.y = element_line(color = "gray90", linewidth = 0.4)
+  )
+```
+
+---
+
+**Interprétation :** Les résultats empiriques présentés dans le tableau et le Graphique 1 confirment notre hypothèse (H1) selon laquelle le mode de scrutin influence fortement la représentation parlementaire des femmes. Sur l'ensemble des 151 pays analysés, les régimes à scrutin proportionnel affichent la part moyenne de femmes élues la plus élevée avec 31,3 % (médiane de 29,7 %), suivis de près par les systèmes mixtes à 28,8 % (médiane de 26,5 %). À l'inverse, les pays dotés d'un scrutin majoritaire accusent un retard marqué avec une moyenne de seulement 17,7 % (médiane de 15,2 %), soit un écart de 13,6 points de pourcentage par rapport aux systèmes proportionnels.
+
+# Discussion
+ Ajoutez une section de discussion à la fin de votre projet.
+   - Dans cette discussion, expliquez vos choix d'outils en fonction **des valeurs, de la philosophie ou des besoins** qui ont guidé vos décisions.
+   -  Basez-vous, entre autres, sur les critères de sélection des outils vus en classe: l'accessibilité, l'existence d'une communauté d'utilisateurs, la popularité dans votre domaine, leur compatibilité avec d'autres outils, le besoin de transparence et la réplicabilité, et la capacité d'adaptabilité et de flexibilité des outils.
