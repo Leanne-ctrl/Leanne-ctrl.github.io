@@ -83,8 +83,9 @@ graphique_systemes <- ggplot(
   )
 
 # 6. Exportation du graphique dans le dossier images/
+dir.create("images", showWarnings = FALSE)
 ggsave(
-  filename = "images/graphique_systemes.png",
+  filename = "projet_session/images/graphique_systemes.png",
   plot = graphique_systemes,
   width = 7,
   height = 4.5,
