@@ -38,6 +38,12 @@ En science politique comparée, le rôle des institutions électorales dans la r
 
 Pippa Norris (2004) démontre que les règles électorales agissent comme un filtre institutionnel : les scrutins proportionnels de liste incitent davantage les partis politiques à présenter des candidatures équilibrées entre hommes et femmes que les scrutins majoritaires uninominaux. 
 
+Dès son étude comparative portant sur vingt-trois démocraties occidentales, Wilma Rule (1987) démontre que le scrutin proportionnel de liste constitue le prédicteur institutionnel le plus puissant de la présence féminine au parlement, reléguant loin derrière les régimes majoritaires uninominaux qui limitent le renouvellement des élites politiques. Dans le même sens, Pippa Norris (2004) explique que les règles électorales agissent comme un filtre stratégique pour les partis politiques : dans les circonscriptions uninominales majoritaires, la sélection d'un seul candidat incite les instances locales à privilégier des profils conventionnels — majoritairement masculins — perçus comme moins risqués électoralement, tandis que les listes plurinominales encouragent l'équilibre des candidatures afin de séduire un électorat diversifié.
+
+Les recherches plus récentes nuancent toutefois la mécanique de cet effet institutionnel en analysant les systèmes mixtes, la temporalité des réformes et l'interaction avec les quotas. En étudiant l'évolution longitudinale du Bundestag allemand entre 1961 et 2009, Jessica Fortin-Rittberger et Christina Eder (2013) mettent en évidence un phénomène de « contamination » entre les deux paliers du scrutin mixte proportionnel. En effet, l'adoption de quotas volontaires par les partis au niveau des listes proportionnelles a progressivement stimulé les doubles candidatures et accru la compétitivité des femmes dans les circonscriptions uninominales, bien qu'un écart persiste entre les deux modes d'élection. De leur côté, Anna Xheka (2015) et Besian Zogaj (2020) illustrent, à travers le cas de l'Albanie et des démocraties européennes, que l'adoption d'un scrutin proportionnel combiné à des quotas de genre accroît sensiblement le nombre de femmes élues, tout en soulignant que l'efficacité des règles formelles demeure tributaire des pratiques partisanes et de l'influence réelle accordée aux femmes au sein des instances décisionnelles des partis. Enfin, Frank C. Thames (2017), s'appuyant sur une analyse dynamique de 98 démocraties de 1955 à 2012, démontre que les effets des systèmes électoraux opèrent principalement sur le long terme. Plutôt que de produire un bouleversement immédiat lors d'une réforme, le scrutin proportionnel et la magnitude élevée des circonscriptions établissent un nouvel équilibre institutionnel au fil des cycles électoraux en réduisant l'avantage des députés sortants et le vote personnel.
+
+Cependant, un large consensus littéraire démontre que les systèmes électoraux proportionnels favorisent nettement plus la représentation parlementaire des femmes que les scrutins majoritaires uninominaux (Fortin-Rittberger & Eder, 2013 ; Norris, 2004 ; Rule, 1987 ; Thames, 2017 ; Xheka, 2015).
+
 **Hypothèse ($H_1$) :** *Les systèmes électoraux proportionnels favorisent significativement la représentation parlementaire des femmes comparativement aux systèmes majoritaires uninominaux.*
 
 ## Outils numériques mobilisés
@@ -46,6 +52,7 @@ Pour cette première étape, trois outils complémentaires ont été utilisés :
 - **Google Scholar et le catalogue de la Bibliothèque de l'Université Laval (Sofia) :** Utilisés pour repérer les travaux fondateurs à l'aide des requêtes (`"electoral systems" AND "women's representation"`). Google Scholar a permis d'identifier les études les plus citées, tandis que le portail institutionnel a donné accès aux textes intégraux.
 - **Zotero :** Utilisé pour capturer automatiquement les sources bibliographiques, classer les sources dans une collection dédiée au cours POL-6078, annoter les PDF et exporter les références pour la bibliographie finale.
 - **Consensus :** Utilisé pour dresser un portrait rapide de l'état des connaissances sur la place des modes de scrutin sur la représentativité des femmes en politique.
+- **Antidote :** Utilisé pour corriger les erreurs de grammaires, synthaxes et améliorer la qualité de mon texte. 
 
 ---
 
@@ -57,7 +64,6 @@ Les données proviennent du **Quality of Government (QoG) Basic Dataset**, produ
 La collecte s'est déroulée en téléchargeant la coupe transversale (*Cross-Section*) au format Excel (`.xlsx`) ainsi que le *Codebook* officiel afin d'isoler trois variables : le nom du pays (`cname`), la proportion de femmes à la chambre basse (`ipu_l_sw`) et le type de système électoral (`gol_est`).
 
 # Analyse et visualisation des données
-
 - **Positron et langage R** ont été utilisés pour nettoyer, analyser et visualiser les données, notamment grâce aux packages tidyverse (manipulation des données), knitr(mise en forme du tableau) et ggplot2 (création du graphique à bandes).
 
 ```{r}
@@ -101,6 +107,7 @@ tableau_stats <- df_clean %>%
 kable(tableau_stats)
 ```
 
+
 ```{r}
 #| label: fig-systeme
 #| fig-cap: " "
@@ -134,9 +141,9 @@ ggplot(df_bandes, aes(x = reorder(systeme_label, moyenne),
   geom_text(aes(label = paste0(round(moyenne, 1), " %"), y = ic_haut + 2.2), 
             fontface = "bold", size = 3.8, color = "gray15") +
   scale_fill_manual(values = c(
-    "Majoritaire" = "#D95F02", 
-    "Mixte" = "#7570B3", 
-    "Proportionnel" = "#1B9E77"
+    "Majoritaire" = "#c92200", 
+    "Mixte" = "#CB2027", 
+    "Proportionnel" = "#8B0000"
   )) +
   labs(
     title = "Part moyenne des femmes au parlement\nselon le système électoral",
@@ -153,11 +160,27 @@ ggplot(df_bandes, aes(x = reorder(systeme_label, moyenne),
   )
 ```
 
----
 
 **Interprétation :** Les résultats empiriques présentés dans le tableau et le Graphique 1 confirment notre hypothèse (H1) selon laquelle le mode de scrutin influence fortement la représentation parlementaire des femmes. Sur l'ensemble des 151 pays analysés, les régimes à scrutin proportionnel affichent la part moyenne de femmes élues la plus élevée avec 31,3 % (médiane de 29,7 %), suivis de près par les systèmes mixtes à 28,8 % (médiane de 26,5 %). À l'inverse, les pays dotés d'un scrutin majoritaire accusent un retard marqué avec une moyenne de seulement 17,7 % (médiane de 15,2 %), soit un écart de 13,6 points de pourcentage par rapport aux systèmes proportionnels.
 
+---
+
 # Discussion
- Ajoutez une section de discussion à la fin de votre projet.
-   - Dans cette discussion, expliquez vos choix d'outils en fonction **des valeurs, de la philosophie ou des besoins** qui ont guidé vos décisions.
-   -  Basez-vous, entre autres, sur les critères de sélection des outils vus en classe: l'accessibilité, l'existence d'une communauté d'utilisateurs, la popularité dans votre domaine, leur compatibilité avec d'autres outils, le besoin de transparence et la réplicabilité, et la capacité d'adaptabilité et de flexibilité des outils.
+D'abord, l'utilisation combinée de Consensus, de Google Scholar et de Sofia s'avère particulièrement complémentaire. En effet, l'Université Laval fournit des licences permettant d'accéder gratuitement à Consensus. La recherche de sources y est intuitive et l'outil est compatible avec le catalogue Sofia, ce qui permet d'être dirigé directement vers le texte intégral sélectionné. Ainsi, Consensus est, dans notre contexte, à la fois gratuit, accessible et parfaitement compatible avec les autres outils documentaires.
+Ensuite, le choix du langage R dans l'environnement Positron ainsi que des différents packages mobilisés (tidyverse, readxl, knitr, ggplot2) n'est pas anodin. En plus d'être gratuits et libres d'accès, ces outils bénéficient d'une très vaste communauté d'utilisateurs offrant une abondance de documentation, d'exemples de code et de soutien en ligne. Par exemple, lors de la création de mon graphique à bandes, j'ai pu trouver facilement et gratuitement des codes hexadécimaux de couleurs harmonisés à l'esthétique de mon site web grâce aux ressources partagées par cette communauté. Par ailleurs, R est largement répandu en sciences sociales ,et particulièrement en science politique, tout en étant hautement compatible avec d'autres outils de recherche comme Excel, Quarto (pour la rédaction reproductible) et GitHub (pour l'hébergement et le suivi des versions). Finalement, ces logiciels libres garantissent une transparence et une réplicabilité complètes, puisque chaque étape du nettoyage et de l'analyse des données demeure consignée dans un script vérifiable.
+
+# Bibliographie 
+
+Fortin-Rittberger, Jessica, et Christina Eder. 2013. « Towards a Gender-Equal Bundestag? The Impact of Electoral Rules on Women’s Representation ». West European Politics 36(5):969‑85. doi:10.1080/01402382.2013.796702.
+
+Thames, Frank C. 2017. « Understanding the Impact of Electoral Systems on Women’s Representation ». Politics & Gender 13(03):379‑404. doi:10.1017/S1743923X16000325.
+
+Norris, Pippa. 2006. « The Impact of Electoral Reform on Women’s Representation ». Acta Politica 41(2):197‑213. doi:10.1057/palgrave.ap.5500151.
+Thames, Frank C. 2017. « Understanding the Impact of Electoral Systems on Women’s Representation ». Politics & Gender 13(03):379‑404. doi:10.1017/S1743923X16000325.
+
+Wilma Rule. s. d. « Electoral Systems, Contextual Factors and Women’s Opportunity for Election to Parliament in Twenty-Three Democracies - Wilma Rule, 1987 ». Consulté 1 décembre 2026. https://journals-sagepub-com.acces.bibl.ulaval.ca/doi/10.1177/106591298704000307.
+
+Xheka, Anna. 2015. « The role of electoral system on women’s representation in parliament. Albanian European Union Integration’s challenge ». https://www.academia.edu/68429052/The_role_of_electoral_system_on_womens_representation_in_parliament_Albanian_European_Union_Integrations_challenge.
+
+Zogaj, Besian. 2020. « Proportional Electoral System: a guarantee for women’s participation in decision-making in Albania ». Jus & Justicia 14:41‑54. doi:10.58944/dvyh2051.
+
