@@ -6,9 +6,9 @@ library(readxl)
 library(knitr)
 
 # 1. Importation et nettoyage des données QoG
-qog <- read_excel("projet_session/data/qog_bas_cs.xlsx")
+donnees <- read_excel(here::here("projet_session", "data", "qog_bas_cs.xlsx"))
 
-df_clean <- qog %>%
+df_clean <- donnees %>%
   select(cname, femmes_pct = ipu_l_sw, systeme = gol_est) %>%
   drop_na(femmes_pct, systeme) %>%
   mutate(
@@ -83,11 +83,11 @@ graphique_systemes <- ggplot(
   )
 
 # 6. Exportation du graphique dans le dossier images/
-dir.create("images", showWarnings = FALSE)
-ggsave(
-  filename = "projet_session/images/graphique_systemes.png",
-  plot = graphique_systemes,
-  width = 7,
-  height = 4.5,
-  dpi = 300
-)
+#dir.create("images", showWarnings = FALSE)
+#ggsave(
+  #filename = "projet_session/images/graphique_systemes.png",
+  #plot = graphique_systemes,
+  #width = 7,
+  #height = 4.5,
+  #dpi = 300
+#)

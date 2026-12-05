@@ -65,10 +65,11 @@ La collecte s'est déroulée en téléchargeant la coupe transversale (*Cross-Se
 
 # Analyse et visualisation des données
 - **Positron et langage R** ont été utilisés pour nettoyer, analyser et visualiser les données, notamment grâce aux packages tidyverse (manipulation des données), knitr(mise en forme du tableau) et ggplot2 (création du graphique à bandes).
+- **Gemini** a été utilisé pour "vibecoding". Notamment, pour m'aider à comprendre les erreurs qui s'affichaient dans la console et débloquer des marches à suivre pour le codage R.
 ```{r}
 #| label: importation-nettoyage
 
-source("code/analyse.R")
+source(here::here("projet_session", "code", "analyse.R"))
 ```
 
 ```{r}
