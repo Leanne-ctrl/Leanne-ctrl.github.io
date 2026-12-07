@@ -66,6 +66,7 @@ La collecte s'est déroulée en téléchargeant la coupe transversale (*Cross-Se
 # Analyse et visualisation des données
 - **Positron et langage R** ont été utilisés pour nettoyer, analyser et visualiser les données, notamment grâce aux packages tidyverse (manipulation des données), knitr(mise en forme du tableau) et ggplot2 (création du graphique à bandes).
 - **Gemini** a été utilisé pour "vibecoding". Notamment, pour m'aider à comprendre les erreurs qui s'affichaient dans la console et débloquer des marches à suivre pour le codage R.
+
 ```{r}
 #| label: importation-nettoyage
 
@@ -92,6 +93,11 @@ graphique_systemes
 
 ---
 
+# Conclusion
+En somme, ce projet de recherche confirme que les règles électorales exercent une influence déterminante sur la représentation descriptive des femmes au parlement. À l'aide des données transversales du *Quality of Government Basic Dataset* portant sur 151 pays, notre analyse empirique valide notre hypothèse ($H_1$) : les régimes à scrutin proportionnel affichent une moyenne de **31,3 %** de femmes élues à la chambre basse (et les systèmes mixtes **28,8 %**), devançant de plus de 13 points de pourcentage les pays dotés d'un scrutin majoritaire uninominal (**17,7 %**). Ces résultats corroborent le consensus établi dans la littérature en science politique comparée, selon lequel les listes plurinominales incitent davantage les partis politiques à équilibrer leurs candidatures que les circonscriptions uninominales.
+
+---
+
 # Discussion
 D'abord, l'utilisation combinée de Consensus, de Google Scholar et de Sofia s'avère particulièrement complémentaire. En effet, l'Université Laval fournit des licences permettant d'accéder gratuitement à Consensus. La recherche de sources y est intuitive et l'outil est compatible avec le catalogue Sofia, ce qui permet d'être dirigé directement vers le texte intégral sélectionné. Ainsi, Consensus est, dans notre contexte, à la fois gratuit, accessible et parfaitement compatible avec les autres outils documentaires.
 Ensuite, le choix du langage R dans l'environnement Positron ainsi que des différents packages mobilisés (tidyverse, readxl, knitr, ggplot2) n'est pas anodin. En plus d'être gratuits et libres d'accès, ces outils bénéficient d'une très vaste communauté d'utilisateurs offrant une abondance de documentation, d'exemples de code et de soutien en ligne. Par exemple, lors de la création de mon graphique à bandes, j'ai pu trouver facilement et gratuitement des codes hexadécimaux de couleurs harmonisés à l'esthétique de mon site web grâce aux ressources partagées par cette communauté. Par ailleurs, R est largement répandu en sciences sociales ,et particulièrement en science politique, tout en étant hautement compatible avec d'autres outils de recherche comme Excel, Quarto (pour la rédaction reproductible) et GitHub (pour l'hébergement et le suivi des versions). Finalement, ces logiciels libres garantissent une transparence et une réplicabilité complètes, puisque chaque étape du nettoyage et de l'analyse des données demeure consignée dans un script vérifiable.
@@ -103,7 +109,6 @@ Fortin-Rittberger, Jessica, et Christina Eder. 2013. « Towards a Gender-Equal 
 Thames, Frank C. 2017. « Understanding the Impact of Electoral Systems on Women’s Representation ». Politics & Gender 13(03):379‑404. doi:10.1017/S1743923X16000325.
 
 Norris, Pippa. 2006. « The Impact of Electoral Reform on Women’s Representation ». Acta Politica 41(2):197‑213. doi:10.1057/palgrave.ap.5500151.
-Thames, Frank C. 2017. « Understanding the Impact of Electoral Systems on Women’s Representation ». Politics & Gender 13(03):379‑404. doi:10.1017/S1743923X16000325.
 
 Wilma Rule. s. d. « Electoral Systems, Contextual Factors and Women’s Opportunity for Election to Parliament in Twenty-Three Democracies - Wilma Rule, 1987 ». Consulté 1 décembre 2026. https://journals-sagepub-com.acces.bibl.ulaval.ca/doi/10.1177/106591298704000307.
 
