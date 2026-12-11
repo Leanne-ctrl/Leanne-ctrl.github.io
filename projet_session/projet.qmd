@@ -27,6 +27,11 @@ execute:
   warning: false
   message: false
 ---
+# Introduction
+
+Malgré les avancées démocratiques des dernières décennies, les femmes demeurent sous-représentées au sein de la majorité des parlements nationaux à travers le monde. L'architecture des institutions électorales est largement reconnue comme l'un des principaux leviers structurels expliquant ces écarts de représentation d'un pays à l'autre. La manière dont les suffrages sont traduits en sièges influence directement les stratégies de recrutement des partis politiques et les chances d'accès des candidatures féminines aux fonctions législatives.
+
+Ce projet de session, réalisé dans le cadre du cours POL-6078 (Outils numériques en sciences sociales), vise à vérifier empiriquement l'effet du mode de scrutin sur la part des femmes élues à la chambre basse du parlement en mobilisant une démarche de recherche reproductible. Le rapport s'articule en cinq parties. Il expose d'abord la question de recherche, l'état des connaissances et l'hypothèse de travail. Il détaille ensuite la collecte des données issues du *Quality of Government Basic Dataset*. Il présente l'analyse statistique et la visualisation produites sous R.  Il synthétise les principaux constats empiriques en conclusion et il discute enfin de la pertinence méthodologique des outils numériques mobilisés tout au long de la recherche.
 
 # Question de recherche et hypothèse
 
@@ -34,7 +39,7 @@ execute:
 Les pays utilisant un scrutin proportionnel élisent-ils une plus grande proportion de femmes au parlement que les pays utilisant un scrutin majoritaire ?
 
 ## Revue de littérature et hypothèse
-En science politique comparée, le rôle des institutions électorales dans la représentation descriptive des femmes est largement documenté. 
+En science politique , le rôle des institutions électorales dans la représentation descriptive des femmes est largement documenté. 
 
 Pippa Norris (2004) démontre que les règles électorales agissent comme un filtre institutionnel : les scrutins proportionnels de liste incitent davantage les partis politiques à présenter des candidatures équilibrées entre hommes et femmes que les scrutins majoritaires uninominaux. 
 
@@ -47,7 +52,7 @@ Cependant, un large consensus littéraire démontre que les systèmes électorau
 **Hypothèse ($H_1$) :** *Les systèmes électoraux proportionnels favorisent significativement la représentation parlementaire des femmes comparativement aux systèmes majoritaires uninominaux.*
 
 ## Outils numériques mobilisés
-Pour cette première étape, trois outils complémentaires ont été utilisés :
+Pour cette première étape, quatres outils complémentaires ont été utilisés :
 
 - **Google Scholar et le catalogue de la Bibliothèque de l'Université Laval (Sofia) :** Utilisés pour repérer les travaux fondateurs à l'aide des requêtes (`"electoral systems" AND "women's representation"`). Google Scholar a permis d'identifier les études les plus citées, tandis que le portail institutionnel a donné accès aux textes intégraux.
 - **Zotero :** Utilisé pour capturer automatiquement les sources bibliographiques, classer les sources dans une collection dédiée au cours POL-6078, annoter les PDF et exporter les références pour la bibliographie finale.
@@ -110,11 +115,11 @@ Fortin-Rittberger, Jessica, et Christina Eder. 2013. « Towards a Gender-Equal 
 
 Thames, Frank C. 2017. « Understanding the Impact of Electoral Systems on Women’s Representation ». Politics & Gender 13(03):379‑404. doi:10.1017/S1743923X16000325.
 
-Norris, Pippa. 2006. « The Impact of Electoral Reform on Women’s Representation ». Acta Politica 41(2):197‑213. doi:10.1057/palgrave.ap.5500151.
+Norris, Pippa. 2004. « The Impact of Electoral Reform on Women’s Representation ». Acta Politica 41(2):197‑213. doi:10.1057/palgrave.ap.5500151.
 
 Wilma Rule. s. d. « Electoral Systems, Contextual Factors and Women’s Opportunity for Election to Parliament in Twenty-Three Democracies - Wilma Rule, 1987 ». Consulté 1 décembre 2026. https://journals-sagepub-com.acces.bibl.ulaval.ca/doi/10.1177/106591298704000307.
 
-Xheka, Anna. 2015. « The role of electoral system on women’s representation in parliament. Albanian European Union Integration’s challenge ». https://www.academia.edu/68429052/The_role_of_electoral_system_on_womens_representation_in_parliament_Albanian_European_Union_Integrations_challenge.
+Xheka, Anna. 2015. « The role of electoral system on women’s representation in parliament. Albanian European Union Integration’s challenge ». https://fr.scribd.com/document/527280593/Eu-Academic-Research-the-Role-of-Electoral-Systems 
 
 Zogaj, Besian. 2020. « Proportional Electoral System: a guarantee for women’s participation in decision-making in Albania ». Jus & Justicia 14:41‑54. doi:10.58944/dvyh2051.
 
